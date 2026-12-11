@@ -1,6 +1,7 @@
 # Etapa adoption da coleta completa
 
-Protocolo v0.5. Este arquivo e escrito a mao e descreve a etapa 4 (`python -m gm adoption --all`)
+Protocolo v0.5. Este arquivo nao e gerado pelo pipeline: e uma analise feita por IA (Claude) a partir das
+fontes abaixo, para revisao do grupo. Ele descreve a etapa 4 (`python -m gm adoption --all`)
 da coleta completa, feita entre 08/12/2026 16:08 e 10/12/2026 05:37 (horario de Brasilia).
 Fontes: `run_completo.log`, `data/adoption.csv`, `data/skill_t0.csv`,
 `data/checkpoints/adoption.jsonl` e `gm/adoption.py`.

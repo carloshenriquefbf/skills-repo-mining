@@ -1,6 +1,7 @@
 # Etapa discover da coleta completa: como funcionou e o que atrapalhou
 
-Protocolo v0.5. Este arquivo e escrito a mao e descreve a etapa 1 (`python -m gm discover`)
+Protocolo v0.5. Este arquivo nao e gerado pelo pipeline: e uma analise feita por IA (Claude) a partir das
+fontes abaixo, para revisao do grupo. Ele descreve a etapa 1 (`python -m gm discover`)
 da coleta completa, feita entre 07/12/2026 19:41 e 08/12/2026 06:42 (horario de Brasilia).
 Fontes: `run_completo.log`, `data/raw/search_log.jsonl`, `data/raw/skill_files.jsonl`,
 `data/raw/count_log.jsonl` e `gm/discover.py`, `gm/gh.py`.

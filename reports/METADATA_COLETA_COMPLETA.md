@@ -1,6 +1,7 @@
 # Etapa metadata da coleta completa
 
-Protocolo v0.5. Este arquivo e escrito a mao e descreve a etapa 2 (`python -m gm metadata`)
+Protocolo v0.5. Este arquivo nao e gerado pelo pipeline: e uma analise feita por IA (Claude) a partir das
+fontes abaixo, para revisao do grupo. Ele descreve a etapa 2 (`python -m gm metadata`)
 da coleta completa, feita em 08/12/2026 (horario de Brasilia).
 Fontes: `run_completo.log`, `data/repos.csv`, `data/checkpoints/metadata.jsonl` e `gm/metadata.py`.
 

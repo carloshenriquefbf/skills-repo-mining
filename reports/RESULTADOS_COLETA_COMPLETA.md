@@ -1,6 +1,7 @@
 # Resultados da coleta completa via API do GitHub
 
-Protocolo v0.5. Este arquivo e escrito a mao e consolida as quatro etapas da coleta completa
+Protocolo v0.5. Este arquivo nao e gerado pelo pipeline: e uma analise feita por IA (Claude) a partir das
+fontes abaixo, para revisao do grupo. Ele consolida as quatro etapas da coleta completa
 (07/12/2026 19:41 - 10/12/2026 05:37). O `summary.md` e o `funnel.csv` desta pasta sao gerados
 pelo `python -m gm report` (11/12/2026) e sobrescritos a cada execucao. Detalhes de cada etapa:
 `DISCOVER_COLETA_COMPLETA.md`, `METADATA_COLETA_COMPLETA.md`, `SKILLS_COLETA_COMPLETA.md` e
