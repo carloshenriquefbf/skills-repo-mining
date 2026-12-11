@@ -14,7 +14,7 @@ def _t(v) -> bool:
 def run() -> None:
     cfg = config()
     files = read_jsonl(RAW_DIR / "skill_files.jsonl")
-    log = read_jsonl(RAW_DIR / "search_log.jsonl")
+    log = [r for r in read_jsonl(RAW_DIR / "search_log.jsonl") if r.get("status") == "done"]
     repos = read_csv(DATA / "repos.csv")
     skills = read_csv(DATA / "skills.csv")
     adoption = read_csv(DATA / "adoption.csv")
