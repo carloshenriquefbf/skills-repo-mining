@@ -11,8 +11,15 @@ __pycache__/
 data/skills/
 data/pilot/skills/
 
+# Estado de retomada das etapas (redundante com os CSVs)
+data/checkpoints/
+
 # Logs de execucao
 *.log
 
+# Material do grupo (codebook, planilha, protocolo, prompts/handoffs)
+material/
+
 # macOS
 .DS_Store
+._*
