@@ -17,9 +17,6 @@ data/checkpoints/
 # Logs de execucao
 *.log
 
-# Material do grupo (codebook, planilha, protocolo, prompts/handoffs)
-material/
-
 # macOS
 .DS_Store
 ._*
