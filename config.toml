@@ -10,6 +10,9 @@ queries = [
   'filename:SKILL.md pytest',
 ]
 max_file_size = 400000   # bytes; a busca de codigo nao indexa arquivos > 384 KB
+# 07/12/2026: intervalo minimo entre requisicoes de busca. Rajadas de 10/min por
+# ~70 min dispararam o limite secundario do GitHub (HTTP 429 + Retry-After).
+search_interval_seconds = 11
 
 # Piloto (`--pilot`): 1 pagina (100 resultados) por faixa de tamanho, por consulta.
 # Faixas: 0..2000, 2001..4000, ..., e a ultima vai ate max_file_size.

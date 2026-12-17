@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import json
 
-from .common import DATA, RAW_DIR, config, read_jsonl, write_csv
+from .common import DATA, RAW_DIR, append_jsonl, config, read_jsonl, write_csv
 from .gh import GitHub, log
 
 OUT = DATA / "repos.csv"
+CHECKPOINT = DATA / "checkpoints" / "metadata.jsonl"
 BATCH = 40
 
 FRAGMENT = """
@@ -67,16 +68,22 @@ def _flatten(full: str, r: dict | None) -> dict:
 def run(gh: GitHub) -> None:
     files = read_jsonl(RAW_DIR / "skill_files.jsonl")
     repos = sorted({f["repo"] for f in files})
-    log(f"{len(repos)} repositorios para consultar")
-    rows = []
-    for start in range(0, len(repos), BATCH):
-        chunk = repos[start:start + BATCH]
-        res = gh.graphql(_query(chunk))
-        data = (res or {}).get("data") or {}
-        for i, full in enumerate(chunk):
-            rows.append(_flatten(full, data.get(f"r{i}")))
+    # checkpoint: each finished batch is appended, so a rerun skips it
+    done = {r["repo"]: r for r in read_jsonl(CHECKPOINT)}
+    todo = [r for r in repos if r not in done]
+    log(f"{len(repos)} repositorios; {len(repos) - len(todo)} ja no checkpoint; {len(todo)} para consultar")
+    for start in range(0, len(todo), BATCH):
+        chunk = todo[start:start + BATCH]
+        res = gh.graphql(_query(chunk)) or {}
+        data = res.get("data")
+        if not data:  # whole query failed: stop instead of marking 40 repos not_found
+            raise SystemExit(f"GraphQL sem dados: {str(res.get('errors'))[:300]}")
+        batch = [_flatten(full, data.get(f"r{i}")) for i, full in enumerate(chunk)]
+        append_jsonl(CHECKPOINT, batch)
+        done.update((r["repo"], r) for r in batch)
         rl = data.get("rateLimit") or {}
-        log(f"{start + len(chunk)}/{len(repos)}  graphql remaining={rl.get('remaining')}")
+        log(f"{start + len(chunk)}/{len(todo)}  graphql remaining={rl.get('remaining')}")
+    rows = [dict(done[r]) for r in repos]
 
     # skill counts per repo help flag skill collections/catalogs (exclusion in 5.3.1)
     per_repo: dict[str, set] = {}
@@ -87,5 +94,7 @@ def run(gh: GitHub) -> None:
     for r in rows:
         r["n_skill_files_found"] = len(per_repo.get(r["repo"], ()))
         r["is_target_language"] = r.get("primary_language") == lang
-    write_csv(OUT, rows)
+    # columns from the union of rows: a not_found row first would otherwise drop them
+    fields = list(dict.fromkeys(k for r in rows for k in r))
+    write_csv(OUT, rows, fields=fields)
     log(f"gravado {OUT}")

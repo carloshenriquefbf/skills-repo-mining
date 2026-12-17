@@ -61,6 +61,7 @@ class GitHub:
             try:
                 with urllib.request.urlopen(req, timeout=60) as resp:
                     payload = resp.read()
+                    self._secondary_streak = 0
                     self._respect_remaining(resp.headers)
                     if raw:
                         return payload.decode("utf-8", errors="replace"), resp.headers
@@ -87,15 +88,20 @@ class GitHub:
             or "rate limit" in text.lower()
         )
 
-    @staticmethod
-    def _sleep_for_limit(headers, attempt: int) -> None:
-        if headers.get("Retry-After"):
-            wait = int(headers["Retry-After"]) + 1
-        elif headers.get("X-RateLimit-Remaining") == "0" and headers.get("X-RateLimit-Reset"):
+    def _sleep_for_limit(self, headers, attempt: int) -> None:
+        retry_after = headers.get("Retry-After")
+        if not retry_after and headers.get("X-RateLimit-Remaining") == "0" and headers.get("X-RateLimit-Reset"):
+            # primary quota used up: wait for the reset
             wait = max(int(headers["X-RateLimit-Reset"]) - time.time(), 0) + 2
-        else:  # secondary rate limit without hints
-            wait = 60 * (attempt + 1)
-        log(f"limite de taxa; aguardando {wait:.0f}s")
+            kind = "primario"
+        else:
+            # secondary limit: honor Retry-After, but back off harder while it
+            # repeats (60, 120, 240, 480, then 900 s) instead of retrying at once
+            self._secondary_streak = getattr(self, "_secondary_streak", 0) + 1
+            floor = min(60 * 2 ** (self._secondary_streak - 1), 900)
+            wait = max(int(retry_after or 0) + 1, floor)
+            kind = f"secundario, {self._secondary_streak}o seguido"
+        log(f"limite de taxa ({kind}); aguardando {wait:.0f}s")
         time.sleep(wait)
 
     @staticmethod

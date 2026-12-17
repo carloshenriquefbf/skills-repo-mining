@@ -1,0 +1,12 @@
+etapa,n
+"Arquivos SKILL.md unicos (repo, caminho) retornados pela busca",153048
+Repositorios distintos,47501
+Repositorios com metadados obtidos,48564
+... nao fork / nao mirror,48564
+... linguagem principal Python,26958
+"... com >=1 SKILL.md com indicio de teste (triagem, pre-codebook)",15275
+... t0 identificado,26259
+... t0 diferente do commit inicial,19489
+... janela pos completa ate a coleta (C=0d),12454
+... >= 20 commits em cada janela e nao arquivado,5685
+... sem sinal de colecao/catalogo de skills (verificar manualmente),5151
